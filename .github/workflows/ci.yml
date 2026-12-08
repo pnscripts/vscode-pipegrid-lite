@@ -33,12 +33,11 @@ jobs:
           cache: npm
       - run: npm ci
       # The extension has no runtime dependencies; vsce is the only tool here.
-      # minimatch (through vsce) has a moderate advisory whose only fix is
-      # minimatch 11, outside the range vsce 4 accepts, so the gate is high
-      # and above until vsce moves. Dependabot proposes the update as soon as
-      # one exists.
+      # vsce 4 asks for minimatch 10, which has advisories fixed only in
+      # minimatch 11; an override in package.json installs 11 (tests and the
+      # packaged .vsix are checked with it), so the gate is moderate and above.
       - name: npm audit
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=moderate
       - name: Tests
         run: npm test
       - name: Package the .vsix

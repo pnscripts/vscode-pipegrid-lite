@@ -109,5 +109,8 @@
   },
   "devDependencies": {
     "@vscode/vsce": "4.1.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.11"
   }
 }
