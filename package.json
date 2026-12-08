@@ -108,7 +108,7 @@
     "images": "node tools/render.mjs tools/images.mjs"
   },
   "devDependencies": {
-    "@vscode/vsce": "4.1.0"
+    "@vscode/vsce": "4.1.1"
   },
   "overrides": {
     "minimatch": "11.0.11"
